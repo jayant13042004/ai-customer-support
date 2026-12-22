@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: supportflow-ai-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: UI_ORIGIN
+        sync: false
+      - key: ADMIN_TOKEN
+        generateValue: true
+      - key: PROVIDER
+        value: fake
