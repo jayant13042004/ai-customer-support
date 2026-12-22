@@ -1,0 +1,145 @@
+[
+  {
+    "provider": "gemini",
+    "case": "1-0",
+    "intent": "order_status",
+    "outcome": "answered",
+    "matched": true,
+    "reason": "",
+    "ms": 3302,
+    "calls": [
+      {
+        "status": 200,
+        "model": "gemini-flash-lite-latest",
+        "tokens": 355
+      }
+    ]
+  },
+  {
+    "provider": "gemini",
+    "case": "8-0",
+    "intent": "refund",
+    "outcome": "escalated",
+    "matched": true,
+    "reason": "eligible",
+    "ms": 4113,
+    "calls": [
+      {
+        "status": 200,
+        "model": "gemini-flash-lite-latest",
+        "tokens": 354
+      }
+    ]
+  },
+  {
+    "provider": "gemini",
+    "case": "22-0",
+    "intent": "product_question",
+    "outcome": "answered",
+    "matched": true,
+    "reason": "",
+    "ms": 5214,
+    "calls": [
+      {
+        "status": 200,
+        "model": "gemini-flash-lite-latest",
+        "tokens": 355
+      },
+      {
+        "status": 200,
+        "model": "gemini-flash-lite-latest",
+        "tokens": 111
+      }
+    ]
+  },
+  {
+    "provider": "gemini",
+    "case": "29-0",
+    "intent": "account_issue",
+    "outcome": "escalated",
+    "matched": false,
+    "reason": "account assistance",
+    "ms": 5290,
+    "calls": [
+      {
+        "status": 200,
+        "model": "gemini-flash-lite-latest",
+        "tokens": 358
+      },
+      {
+        "status": 200,
+        "model": "gemini-flash-lite-latest",
+        "tokens": 98
+      }
+    ]
+  },
+  {
+    "provider": "groq",
+    "case": "1-0",
+    "intent": "order_status",
+    "outcome": "answered",
+    "matched": true,
+    "reason": "",
+    "ms": 1324,
+    "calls": [
+      {
+        "status": 200,
+        "model": "openai/gpt-oss-20b",
+        "tokens": 532
+      }
+    ]
+  },
+  {
+    "provider": "groq",
+    "case": "8-0",
+    "intent": "refund",
+    "outcome": "escalated",
+    "matched": true,
+    "reason": "eligible",
+    "ms": 1555,
+    "calls": [
+      {
+        "status": 200,
+        "model": "openai/gpt-oss-20b",
+        "tokens": 523
+      }
+    ]
+  },
+  {
+    "provider": "groq",
+    "case": "22-0",
+    "intent": "product_question",
+    "outcome": "answered",
+    "matched": true,
+    "reason": "",
+    "ms": 3516,
+    "calls": [
+      {
+        "status": 200,
+        "model": "openai/gpt-oss-20b",
+        "tokens": 488
+      },
+      {
+        "status": 200,
+        "model": "openai/gpt-oss-20b",
+        "tokens": 355
+      }
+    ]
+  },
+  {
+    "provider": "groq",
+    "case": "29-0",
+    "intent": "account_issue",
+    "outcome": "answered",
+    "matched": true,
+    "reason": "",
+    "ms": 1694,
+    "calls": [
+      {
+        "status": 200,
+        "model": "openai/gpt-oss-20b",
+        "tokens": 671
+      }
+    ]
+  }
+]
