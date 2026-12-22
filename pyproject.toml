@@ -1,0 +1,10 @@
+[project]
+name="supportflow"
+version="0.1.0"
+requires-python=">=3.12,<3.13"
+dependencies=["fastapi","uvicorn","pydantic-settings","sqlalchemy","alembic","psycopg[binary]","pgvector","numpy","httpx","langgraph"]
+[dependency-groups]
+dev=["pytest","ruff","scikit-learn"]
+[tool.pytest.ini_options]
+pythonpath=["backend","."]
+testpaths=["tests"]
