@@ -195,7 +195,7 @@ function App() {
     });
   }, []);
   useEffect(
-    () => end.current?.scrollIntoView({ block: "nearest" }),
+    () => { end.current?.scrollIntoView({ block: "nearest" }); },
     [messages, busy],
   );
   function open(id = "") {
