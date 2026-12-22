@@ -1,12 +1,16 @@
 from alembic import op
-revision="001"
-down_revision=None
+
+revision = "001"
+down_revision = None
+
 
 def upgrade():
     for stmt in SQL.split(";"):
-        if stmt.strip(): op.execute(stmt)
+        if stmt.strip():
+            op.execute(stmt)
 
-SQL="""
+
+SQL = """
 CREATE EXTENSION IF NOT EXISTS vector;
 CREATE TABLE customers(id int primary key, name text not null);
 CREATE TABLE products(id int primary key, name text not null);

@@ -12,3 +12,5 @@ dist/
 .vercel/
 reports-private/
 customer_support.md
+test-results/
+playwright-report/
