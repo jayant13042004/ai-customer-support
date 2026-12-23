@@ -194,10 +194,9 @@ function App() {
       setHistory(await api("conversations", s.token));
     });
   }, []);
-  useEffect(
-    () => { end.current?.scrollIntoView({ block: "nearest" }); },
-    [messages, busy],
-  );
+  useEffect(() => {
+    end.current?.scrollIntoView({ block: "nearest" });
+  }, [messages, busy]);
   function open(id = "") {
     setShow(false);
     setAdmin(false);
@@ -386,4 +385,3 @@ function App() {
   );
 }
 createRoot(document.getElementById("root")).render(<App />);
-
