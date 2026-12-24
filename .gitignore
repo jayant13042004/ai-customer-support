@@ -14,3 +14,9 @@ reports-private/
 customer_support.md
 test-results/
 playwright-report/
+PROGRESS.md
+DECISIONS.md
+docs/architecture/
+docs/deployment/
+docs/interview/
+docs/learning/

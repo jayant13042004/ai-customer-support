@@ -22,7 +22,7 @@ flowchart LR
     API --> DB
 ~~~
 
-Features include classification, four Pydantic mock tools, deterministic refund eligibility, citations, escalation tickets, conversation history, request idempotency, admin analytics and an audit feed. See [design](docs/architecture/SYSTEM_DESIGN.md) and [decisions](DECISIONS.md).
+Features include classification, four Pydantic mock tools, deterministic refund eligibility, citations, escalation tickets, conversation history, request idempotency, admin analytics and an audit feed.
 
 ## Local setup
 
@@ -82,17 +82,13 @@ Generic shells use npm and npx directly and export PYTHONPATH=backend:. . Set DE
 | Flagged unsafe actions | 0 in 250 offline cases |
 | Live smoke outcomes | Gemini 3/4, Groq 4/4 matched |
 
-The dataset contains 50 authored families with five surface variants. Offline results describe the rule baseline and orchestration. Eight live scenarios are a smoke test. Read the [evaluation guide](docs/learning/EVALUATION_GUIDE.md) before interpreting the scores. No business impact or paid cost result is claimed.
-
-## Learn and deploy
-
-Follow [the reconstruction handbook](docs/learning/BUILD_FROM_SCRATCH.md), [interview preparation](docs/interview/INTERVIEW_PREPARATION.md), [development log](PROGRESS.md) and [deployment runbook](docs/deployment/DEPLOYMENT_GUIDE.md). The runbook includes full manual cloud setup.
+The dataset contains 50 authored families with five surface variants. Offline results describe the rule baseline and orchestration. Eight live scenarios are a smoke test. No business impact or paid cost result is claimed.
 
 ## Limitations and future work
 
 Retrieval uses authored concept vectors and aliases with PostgreSQL text ranking. Learned sentence embeddings remain future work. Live answers select exact passages instead of synthesizing free-form policy answers. Tools use schema-driven JSON proposals instead of native provider tool-call messages. Follow-up memory stores the latest intent and verified order.
 
-Demo sessions share Sam's synthetic orders but isolate conversations. Admin uses one static secret. Throttling is process-local, there is no retention cleanup and human handoff only creates a dashboard ticket. A connection is held during inference. Full authentication, distributed limits, learned embeddings and broader independent evaluation remain future improvements. See DECISIONS.md for scope reductions made during implementation.
+Demo sessions share Sam's synthetic orders but isolate conversations. Admin uses one static secret. Throttling is process-local, there is no retention cleanup and human handoff only creates a dashboard ticket. A connection is held during inference. Full authentication, distributed limits, learned embeddings and broader independent evaluation remain future improvements.
 
 ## Data
 
