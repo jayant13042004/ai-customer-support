@@ -4,6 +4,7 @@ from app.db import engine, run
 from app.retrieval import ingest
 from app.tools import Tools
 from app.workflow import flow
+from app.llm import Plan
 
 
 def test_conversation_routes():
@@ -37,3 +38,23 @@ def test_conversation_routes():
         assert policy["citations"][0]["id"] == "returns"
         assert ask("Thanks")["outcome"] == "answered"
         assert ask("Can you help?")["outcome"] == "clarify"
+
+
+def test_policy_grounding_survives_model_intent_error(monkeypatch):
+    ingest()
+    monkeypatch.setattr("app.workflow.classify", lambda *_: Plan(
+        intent="product_question", priority="low", sentiment="neutral",
+        order_id=None, tool="none",
+    ))
+    with engine.connect() as conn:
+        conversation = uuid4()
+        run(conn, "insert into conversations(id) values(:i)", i=conversation)
+        state = flow.invoke({
+            "message": "What are your return rules?",
+            "provider": "fake",
+            "previous": "refund",
+            "last_order": "ORD-1043",
+            "tools": Tools(conn, 1, conversation, []),
+        })
+        assert state["response"]["outcome"] == "answered"
+        assert state["response"]["citations"][0]["id"] == "returns"

@@ -164,7 +164,7 @@ def decide(s):
     if p.intent == "product_question" or p.tool == "none" or (
         not ids and re.search("policy|rules|window|days|how long", msg, re.IGNORECASE)
     ):
-        if p.intent == "refund" and "returns" in docs:
+        if "returns" in docs and re.search(r"return|refund|money back",msg,re.IGNORECASE) and re.search(r"policy|rules|window|how long|days|period",msg,re.IGNORECASE) and not ids:
             return answer("",source="returns")
         product_docs=[d for d in docs if d in ("arc","cove","warranty","payment","delivery","damage","access")]
         if len(product_docs)==1:
