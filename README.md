@@ -4,7 +4,7 @@ Fictional e-commerce support with typed LLM plans, scoped tools, policy retrieva
 
 [Live demo](https://supportflow-jayant.vercel.app) · [API docs](https://supportflow-jayant-api.onrender.com/docs)
 
-The public demo uses the deterministic offline provider. Gemini and Groq adapters were tested locally with live API calls. All records and policies are synthetic.
+The public demo offers a deterministic offline mode and optional Groq or Gemini AI using your own provider key. A key entered in the UI is sent to the demo backend and selected provider for each request. It is held in browser memory until reload and is not stored in conversations or audit events. All records and policies are synthetic.
 
 ![Chat interface](docs/screenshots/chat.png)
 

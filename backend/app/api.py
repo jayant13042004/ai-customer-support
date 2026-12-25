@@ -9,7 +9,7 @@ from typing import Literal
 from uuid import UUID, uuid4
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Request
-from pydantic import Field
+from pydantic import Field, SecretStr
 
 from .db import cfg, engine, one, rows, run
 from .tools import Strict, Tools
@@ -77,6 +77,10 @@ class Chat(Strict):
     message: str = Field(min_length=1, max_length=1200)
     conversation: UUID
     request_id: UUID
+    provider: Literal["fake", "gemini", "groq"] | None = None
+    api_key: SecretStr | None = Field(
+        default=None, repr=False, min_length=15, max_length=200
+    )
 
 
 def owned(c, s, cid, locked=False):
@@ -108,6 +112,12 @@ def create(s=Depends(session)):
 @api.post("/chat", dependencies=[Depends(throttle)])
 def chat(body: Chat, s=Depends(session)):
     msg = body.message
+    if (
+        body.provider in ("gemini", "groq")
+        and body.api_key is None
+        and cfg.provider == "fake"
+    ):
+        raise HTTPException(422, "Enter an API key for the selected provider")
     if re.search(
         r"[\x00]|@|(?:\d[ -]?){10}|(?:password|api.key|token|otp)\s*(?:is|:|=)\s*\S",
         msg,
@@ -136,7 +146,8 @@ def chat(body: Chat, s=Depends(session)):
                 message=msg,
                 last_order=conv["last_order"],
                 previous=conv["summary"].split(" | ")[0],
-                provider=cfg.provider,
+                provider=body.provider or cfg.provider,
+                api_key=body.api_key.get_secret_value() if body.api_key else None,
                 tools=Tools(c, s["customer"], cid, events),
             ),
             {"recursion_limit": 6},

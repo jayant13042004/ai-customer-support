@@ -163,6 +163,8 @@ function Admin() {
 }
 function App() {
   const [admin, setAdmin] = useState(false),
+    [provider, setProvider] = useState("fake"),
+    [apiKey, setApiKey] = useState(""),
     [session, setSession] = useState(null),
     [cid, setCid] = useState(""),
     [history, setHistory] = useState([]),
@@ -220,7 +222,11 @@ function App() {
           : { conversation, message: text, request_id: crypto.randomUUID() };
       pending.current = req;
       setDraft(text);
-      const response = await api("chat", session.token, req);
+      const response = await api("chat", session.token, {
+        ...req,
+        provider,
+        ...(provider !== "fake" ? { api_key: apiKey } : {}),
+      });
       pending.current = null;
       setMessages((m) => [...m, { body: text, response }]);
       setDraft("");
@@ -292,12 +298,7 @@ function App() {
           </button>
           {admin ? "Operations" : "Store assistant"}
           <span>
-            {session
-              ? session.provider === "fake"
-                ? "Offline model"
-                : session.provider
-              : "Connecting"}{" "}
-            · Demo
+            {provider === "fake" ? "Offline demo" : provider + " AI"} · Demo
           </span>
         </header>
         {admin ? (
@@ -346,6 +347,34 @@ function App() {
               <div ref={end} />
             </section>
             <div className="composer">
+              <div className="model-choice">
+                <select
+                  aria-label="AI provider"
+                  value={provider}
+                  onChange={(e) => setProvider(e.target.value)}
+                >
+                  <option value="fake">Offline demo</option>
+                  <option value="groq">Groq with your key</option>
+                  <option value="gemini">Gemini with your key</option>
+                </select>
+                {provider !== "fake" && (
+                  <input
+                    aria-label="Provider API key"
+                    type="password"
+                    autoComplete="off"
+                    placeholder="Paste your provider API key"
+                    value={apiKey}
+                    onChange={(e) => setApiKey(e.target.value)}
+                  />
+                )}
+              </div>
+              {provider !== "fake" && (
+                <small>
+                  Your key is sent to this demo server and the selected AI
+                  provider for each request. It stays in this tab's memory until
+                  you reload or close it.
+                </small>
+              )}
               {error && (
                 <p role="alert">
                   {error}{" "}
@@ -369,7 +398,11 @@ function App() {
                 <button
                   className="dark"
                   aria-label="Send"
-                  disabled={!draft.trim() || busy}
+                  disabled={
+                    !draft.trim() ||
+                    busy ||
+                    (provider !== "fake" && apiKey.length < 15)
+                  }
                 >
                   <ArrowUp />
                 </button>
