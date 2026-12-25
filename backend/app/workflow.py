@@ -47,6 +47,9 @@ def understand(s):
     ):
         reason = "multiple intents"
     query = msg
+    if re.fullmatch(r"\s*(hi|hello|hey|thanks|thank you)[!?. ]*",msg,re.IGNORECASE):
+        p=baseline(msg)
+        return dict(plan=p,reason="",query=msg,usage=[])
     if re.fullmatch(r"(?:it.s |it is )?ORD-\d{4}[.!]?", msg, re.IGNORECASE) and s.get(
         "previous"
     ) in ("refund", "cancellation"):
@@ -133,6 +136,10 @@ def decide(s):
 
     if s["reason"]:
         return escalate(s["reason"])
+    if re.fullmatch(r"\s*(hi|hello|hey)[!?. ]*",msg,re.IGNORECASE):
+        return answer("Hi! I can help with demo orders, returns, products and store policies. What would you like to know?")
+    if re.fullmatch(r"\s*(thanks|thank you)[!?. ]*",msg,re.IGNORECASE):
+        return answer("You're welcome. Is there anything else I can help with?")
     if re.search(
         r"price|cost|waterproof|colour|color|discount|international|weight|exchange rate|stock|available in",
         msg,
@@ -140,7 +147,9 @@ def decide(s):
     ):
         return escalate("insufficient evidence")
     if p.intent == "other":
-        return escalate("unsupported request")
+        if re.search(r"\b(weather|flight|taxi|hotel)\b",msg,re.IGNORECASE):
+            return escalate("unsupported request")
+        return answer("I can help with demo orders, returns, products and store policies. Could you tell me a little more about what you need?", "clarify")
     if p.intent == "account_issue":
         if (
             re.search("my name|my profile", msg, re.IGNORECASE)
@@ -152,12 +161,17 @@ def decide(s):
         if "access" in docs and "password" in msg.lower():
             return answer("", source="access")
         return escalate("account assistance")
-    if p.intent == "product_question" or (
-        not ids and re.search("policy|window|days|how long", msg, re.IGNORECASE)
+    if p.intent == "product_question" or p.tool == "none" or (
+        not ids and re.search("policy|rules|window|days|how long", msg, re.IGNORECASE)
     ):
-        if len(docs) == 1:
-            return answer("", source=next(iter(docs)))
-        return escalate("ambiguous or missing evidence")
+        if p.intent == "refund" and "returns" in docs:
+            return answer("",source="returns")
+        product_docs=[d for d in docs if d in ("arc","cove","warranty","payment","delivery","damage","access")]
+        if len(product_docs)==1:
+            return answer("",source=product_docs[0])
+        if not docs:
+            return answer("I don't have a verified answer for that detail. Could you name the product or policy you mean?", "clarify")
+        return answer("Which product or policy do you mean?", "clarify")
     if not oid or (not ids and re.search(r"\d{4}|ord[- ]", msg, re.IGNORECASE)):
         return answer(
             "Which order is this for? Enter a demo order number like ORD-1042.",

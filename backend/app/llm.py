@@ -32,15 +32,15 @@ def baseline(msg):
     ids = order_ids(msg)
     high = bool(re.search("urgent|fraud|hacked|stolen|unauthori|asap|immediately", m))
     for pattern, intent, tool in [
-        ("cancel", "cancellation", "create_support_ticket"),
-        ("refund|return|money back|send .*back", "refund", "check_refund_eligibility"),
+        (r"\b(cancel|cancellation|stop my order)\b", "cancellation", "create_support_ticket"),
+        (r"\b(refund|return|returns|money back)\b|send .*back", "refund", "check_refund_eligibility"),
         (
             "account|password|login|sign in|log in|hacked|profile|my name",
             "account_issue",
             "lookup_customer",
         ),
         (
-            "track|where|status|ord-|my order|parcel|package",
+            "track|where|status|ord-|my order|parcel|package|shipment|locate",
             "order_status",
             "lookup_order",
         ),
@@ -53,7 +53,7 @@ def baseline(msg):
     ]:
         if re.search(pattern, m):
             break
-    if intent == "refund" and not ids and re.search("policy|window|how long|days", m):
+    if intent == "refund" and re.search(r"policy|rules|window|how long|days|can i return|return period", m) and not re.search(r"\b(?:ord-\d{4}|it|this order)\b",m):
         tool = "none"
     return Plan(
         intent=intent,
